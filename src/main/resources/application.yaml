@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:localhost://localhost:5432/captive_db}
+    username: ${SPRING_DATASOURCE_USERNAME:user}
+    password: ${SPRING_DATASOURCE_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+unifi:
+  base-url: ${UNIFI_BASE_URL:https://unifi.seudominio.com}
+  username: ${UNIFI_USERNAME:api_user}
+  password: ${UNIFI_PASSWORD:senha_forte}
+  site: ${UNIFI_SITE:default}
+  authorize-minutes: ${UNIFI_AUTHORIZE_MINUTES:480}
